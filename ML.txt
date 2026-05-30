@@ -1,0 +1,780 @@
+EXP 1
+
+Numpy operations:
+
+import numpy as np
+
+arr = np.array([1, 2, 4, 5, 5, 6, 2, 4, 6, 1])
+print("Array:", arr)
+print("Sum:", np.sum(arr))
+print("Average:", np.mean(arr))
+print("Maximum:", np.max(arr))
+print("Minimum:", np.min(arr))
+
+even_count = np.sum(arr % 2 == 0)
+print("Number of even elements:", even_count)
+
+Pandas Operations:
+
+import pandas as pd
+
+data = {
+    "Name": ["abc", "pqr", "xyz", "stu", "lmn"],
+    "Age": [20, 21, 19, 22, 20],
+    "Marks": [78, 55, 62, 35, 88]
+}
+df = pd.DataFrame(data)
+print("Student DataFrame:\n", df)
+print("\nStudents with Marks > 60:\n", df[df["Marks"] > 60])
+print("\nAverage Marks:", df["Marks"].mean())
+
+df["Result"] = df["Marks"].apply(lambda x: "Pass" if x >= 40 else "Fail")
+print("\nUpdated DataFrame with Result:\n", df)
+
+Matlab bar graph:
+
+import matplotlib.pyplot as plt
+
+subjects = ['Maths', 'Physics', 'Chemistry', 'Biology', 'CS']
+marks = [65, 70, 60, 75, 80]
+
+plt.bar(subjects, marks)
+plt.title("Subject-wise Marks")
+plt.xlabel("Subjects")
+plt.ylabel("Marks")
+plt.show()
+
+Tensorflow SLR:
+
+import tensorflow as tf
+import numpy as np
+
+X = np.array([1, 2, 3, 4, 5], dtype=float)
+Y = np.array([2, 4, 6, 8, 10], dtype=float)
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(units=1, input_shape=[1])
+])
+model.compile(
+    optimizer=tf.keras.optimizers.SGD(learning_rate=0.01),
+    loss='mean_squared_error'
+)
+model.fit(X, Y, epochs=2000, verbose=0)
+
+print("Prediction for input 6:", model.predict(np.array([[6.0]])))
+
+Tensorflow binary:
+
+import tensorflow as tf
+import numpy as np
+
+X = np.array([1, 2, 3, 4, 5, 6], dtype=float)
+Y = np.array([0, 0, 0, 1, 1, 1], dtype=float)
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(1, activation='sigmoid', input_shape=[1])
+])
+model.compile(
+    optimizer=tf.keras.optimizers.SGD(learning_rate=0.1),
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+model.fit(X, Y, epochs=2000, verbose=0)
+
+print("Prediction for 2 hours:", model.predict(np.array([[2.0]])))
+print("Prediction for 5 hours:", model.predict(np.array([[5.0]])))
+
+pred = model.predict(np.array([[3.5]]))
+print(pred)
+print("Pass" if pred >= 0.5 else "Fail")
+
+Exp 2 
+
+Load dataset:
+
+import numpy as np
+import pandas as pd
+
+df = pd.read_csv('/content/Heart.csv')
+print(df.head())
+print(df.shape)    # (303, 15)
+
+Missing values:
+
+print(df.isnull())
+print(df.isnull().sum())
+print(df.info())
+
+Zero values:
+
+print((df == 0).sum())
+
+mean age and extract columns:
+
+print("Mean Age:", float(df['Age'].mean()))
+
+subset = df[['Age', 'Sex', 'ChestPain', 'RestBP', 'Chol']]
+print(subset)
+
+Train test split:
+
+from sklearn.model_selection import train_test_split
+
+train, test = train_test_split(df, test_size=0.25)
+print("Train shape:", train.shape)
+print("Test shape:", test.shape)
+
+confusion matrix:
+
+import numpy as np
+from sklearn.metrics import (accuracy_score, confusion_matrix,
+                             precision_score, recall_score,
+                             classification_report)
+
+# TP=45, FP=3, FN=-5 → actual=list(45 ones + 55 zeros)
+actual    = list(np.ones(45))  + list(np.zeros(55))
+predicted = list(np.ones(40))  + list(np.zeros(52)) + list(np.ones(8))
+
+print("Accuracy:", accuracy_score(actual, predicted))
+print("Confusion Matrix:\n", confusion_matrix(actual, predicted))
+print("Precision:", precision_score(actual, predicted))
+print("Recall:", recall_score(actual, predicted))
+print(classification_report(actual, predicted))
+
+Visualize matrix:
+
+from sklearn.metrics import ConfusionMatrixDisplay
+ConfusionMatrixDisplay.from_predictions(actual, predicted)
+
+Cardiac dataset:
+
+actual    = list(np.ones(55))  + list(np.zeros(65))
+predicted = list(np.ones(52))  + list(np.zeros(3))  + list(np.ones(8)) + list(np.zeros(57))
+
+print("Accuracy:", accuracy_score(actual, predicted))
+print("Confusion Matrix:\n", confusion_matrix(actual, predicted))
+print("Precision:", precision_score(actual, predicted))
+print("Recall:", recall_score(actual, predicted))
+print(classification_report(actual, predicted))
+
+Exp 3 
+
+Load temperature dataset:
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv('temperature.csv')   # 117 rows × 18 columns
+print(df.head())
+
+x = df['YEAR']
+y = df['OCT']
+
+plt.title('Temperature plot of India')
+plt.xlabel('Year')
+plt.ylabel('Annual Temperature')
+plt.scatter(x, y)
+plt.show()
+
+Fit linear regression model:
+
+from sklearn.linear_model import LinearRegression
+
+x = np.reshape(x, (-1, 1))
+
+regressor = LinearRegression()
+regressor.fit(x, y)
+
+print("Prediction for 2025:", regressor.predict([[2025]]))
+print("Prediction for 3000:", regressor.predict([[3000]]))
+print("Coefficient:", regressor.coef_)
+print("Intercept:", regressor.intercept_)
+
+predicted = regressor.predict(x)
+
+Evaluation with errors:
+
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+print("MAE:", mean_absolute_error(y, predicted))
+print("MSE:", mean_squared_error(y, predicted))
+print("R2 Score:", r2_score(y, predicted))
+
+Visualise regressiom lines:
+
+plt.title('Temperature plot of India')
+plt.xlabel('Year')
+plt.ylabel('Annual Temperature')
+plt.scatter(x, y, label='Actual', color='g')
+plt.scatter(x, predicted, label='Predicted', color='r')
+plt.legend()
+plt.show()
+
+sns.regplot(x='YEAR', y='ANNUAL', data=df)
+plt.show()
+
+predict ese from mse:
+
+from sklearn.linear_model import LinearRegression
+
+stud_data = {
+    "X_mid_term": [72, 50, 81, 74, 94, 86, 59, 83, 65, 33, 88, 81],
+    "Y_final_exam": [84, 63, 77, 78, 90, 75, 49, 79, 77, 52, 74, 90]
+}
+stud_df = pd.DataFrame(stud_data)
+
+x = np.reshape(stud_df['X_mid_term'], (-1, 1))
+y = stud_df['Y_final_exam']
+
+stud_reg = LinearRegression()
+stud_reg.fit(x, y)
+
+final_exam_pred = float(stud_reg.predict([[87]])[0])
+print("Predicted end-term for midterm=87:", final_exam_pred)
+
+logistic insuarance:
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("sample.csv")   # columns: age, insurance
+
+x = df[['age']]
+y = df['insurance']
+
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)
+
+model = LogisticRegression()
+model.fit(x_train, y_train)
+
+print("Predictions:", model.predict(x_test))
+print("Probabilities:", model.predict_proba(x_test))
+print("Accuracy:", model.score(x_test, y_test))
+
+x_range = np.linspace(x.min(), x.max(), 100).reshape(-1, 1)
+y_prob = model.predict_proba(x_range)[:, 1]
+
+plt.scatter(x, y, alpha=0.5)
+plt.plot(x_range, y_prob, color='red')
+plt.xlabel("Age")
+plt.title("Sigmoid Curve (Logistic Regression)")
+plt.grid()
+plt.show()
+
+logistic hr: 
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+
+data = pd.read_csv("HR_comma_sep.csv")
+print(data.isnull().sum())
+print(data.shape)
+
+# EDA
+print(data['left'].value_counts())
+print(data.groupby('left')['satisfaction_level'].mean())
+print(data.groupby('left')['average_montly_hours'].mean())
+print(data.groupby('left')['time_spend_company'].mean())
+
+# Salary impact bar chart
+salary = data[data['left'] >= 0]['salary'].value_counts()
+plt.bar(salary.index, salary.values)
+plt.show()
+
+# Department retention bar chart
+depart = data[data['left'] == 0]['Department'].value_counts()
+plt.bar(depart.index, depart.values)
+plt.xticks(rotation=45, ha='right')
+plt.figure(figsize=(6, 4))
+plt.show()
+
+# Logistic regression model
+x = data[['satisfaction_level', 'average_montly_hours', 'time_spend_company']]
+y = data['left']
+lg = LogisticRegression()
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
+lg.fit(x_train, y_train)
+y_pred = lg.predict(x_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+EXP 4
+
+Load Iris dataset and viualize:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/content/iris.csv')
+print(df.head(10))
+print("Shape:", df.shape)
+
+x = df.iloc[:, 0:5]
+y = df.iloc[:, 5]
+
+plt.scatter(x['SepalLengthCm'], y)
+plt.show()
+plt.scatter(x['PetalWidthCm'], y)
+plt.show()
+
+
+Train SVM on Iris:
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.svm import SVC
+
+le = LabelEncoder()
+y_encoded = le.fit_transform(y)
+
+x_train, x_test, y_train, y_test = train_test_split(x, y_encoded, test_size=0.2)
+print("Train size:", len(x_train))
+print("Test size:", len(x_test))
+
+model = SVC(kernel='linear')
+model.fit(x_train, y_train)
+
+print("Predictions:", model.predict(x_test))
+print("Accuracy:", model.score(x_test, y_test))
+
+Breast cancer svm:
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+data = load_breast_cancer()
+X = pd.DataFrame(data.data, columns=data.feature_names)
+y = pd.Series(data.target)
+
+print("Dataset Sample:")
+print(X.head())
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = SVC(kernel='linear')
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print("\nAccuracy:", accuracy_score(y_test, y_pred))
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+EXP5: 
+
+desicion tree titanic:
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.preprocessing import LabelEncoder
+
+data = pd.read_csv("titanic.csv")
+print(data.head())
+
+data = data.drop(['Cabin', 'Name', 'Ticket', 'PassengerId'], axis=1)
+data['Age'].fillna(data['Age'].mean(), inplace=True)
+
+le = LabelEncoder()
+data['Sex'] = le.fit_transform(data['Sex'])
+data['Embarked'] = le.fit_transform(data['Embarked'])
+
+X = data.drop('Survived', axis=1)
+y = data['Survived']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = DecisionTreeClassifier(criterion='gini')
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+Loan approval :
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.preprocessing import LabelEncoder
+
+train_data = pd.read_csv("train_loan.csv")
+test_data  = pd.read_csv("test_loan.csv")
+
+# Task 1: Handle missing values
+for col in train_data.columns:
+    if train_data[col].dtype == 'object':
+        train_data[col].fillna(train_data[col].mode()[0], inplace=True)
+        test_data[col] = test_data[col].fillna(train_data[col].mode()[0])
+    else:
+        train_data[col].fillna(train_data[col].mean(), inplace=True)
+        test_data[col].fillna(train_data[col].mean(), inplace=True)
+
+# Task 2: Encode categorical variables
+le = LabelEncoder()
+for col in train_data.columns:
+    if train_data[col].dtype == 'object':
+        train_data[col] = le.fit_transform(train_data[col])
+        if col in test_data.columns:
+            test_data[col] = le.transform(test_data[col])
+
+# Task 3 & 4: Train and predict
+X_train = train_data.drop('Loan_Status', axis=1)
+y_train = train_data['Loan_Status']
+test_ids = test_data['Loan_ID']
+X_test = test_data.drop('Loan_ID', axis=1)
+
+model = DecisionTreeClassifier(criterion='gini')
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+output = pd.DataFrame({'Loan_ID': test_ids, 'Loan_Status': y_pred})
+print(output)
+
+Entropy vs gini
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("diabetes.csv")
+
+X = df.drop('Outcome', axis=1)
+y = df['Outcome']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Entropy model
+model_entropy = DecisionTreeClassifier(criterion='entropy', random_state=42)
+model_entropy.fit(X_train, y_train)
+acc_entropy = accuracy_score(y_test, model_entropy.predict(X_test))
+print("Entropy accuracy:", acc_entropy)
+
+# Gini model
+model_gini = DecisionTreeClassifier(criterion='gini', random_state=42)
+model_gini.fit(X_train, y_train)
+acc_gini = accuracy_score(y_test, model_gini.predict(X_test))
+print("Gini accuracy:", acc_gini)
+
+print("Better criterion:", "Gini" if acc_gini > acc_entropy else "Entropy")
+
+EXP 6:
+
+Data preprossing:
+
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import LabelEncoder
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+df = pd.read_csv("spam.csv", encoding='latin-1')[['v1', 'v2']]
+df.columns = ['label', 'message']
+
+le = LabelEncoder()
+df['label'] = le.fit_transform(df['label'])   # ham=0, spam=1
+
+tfidf = TfidfVectorizer(stop_words='english')
+X = tfidf.fit_transform(df['message'])
+y = df['label']
+
+train test split:
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+algo:
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+model_choice = "logistic"   # change to "svm" or "tree"
+
+if model_choice == "logistic":
+    model = LogisticRegression()
+elif model_choice == "svm":
+    model = SVC()
+else:
+    model = DecisionTreeClassifier()
+
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))
+
+cross validation comparision:
+
+from sklearn.model_selection import cross_val_score
+
+models = {
+    "Logistic":      LogisticRegression(),
+    "SVM":           SVC(),
+    "Decision Tree": DecisionTreeClassifier()
+}
+
+print("\nCross Validation Scores:")
+for name, m in models.items():
+    scores = cross_val_score(m, X, y, cv=5)
+    print(f"{name}: {scores.mean():.4f}")
+
+Hyper parameter:
+
+from sklearn.model_selection import GridSearchCV
+
+# Logistic Regression
+param_log = {'C': [0.1, 1, 10]}
+grid_log = GridSearchCV(LogisticRegression(), param_log, cv=5)
+grid_log.fit(X_train, y_train)
+
+# SVM
+param_svm = {'C': [0.1, 1, 10], 'kernel': ['linear', 'rbf']}
+grid_svm = GridSearchCV(SVC(), param_svm, cv=5)
+grid_svm.fit(X_train, y_train)
+
+# Decision Tree
+param_tree = {'max_depth': [5, 10, 20]}
+grid_tree = GridSearchCV(DecisionTreeClassifier(), param_tree, cv=5)
+grid_tree.fit(X_train, y_train)
+
+print("\nBest Parameters:")
+print("Logistic:", grid_log.best_params_)
+print("SVM:", grid_svm.best_params_)
+print("Decision Tree:", grid_tree.best_params_)
+
+print("\nFinal Accuracy After Tuning:")
+print("Logistic:", grid_log.best_score_)
+print("SVM:", grid_svm.best_score_)
+print("Decision Tree:", grid_tree.best_score_)
+
+EXP 7:
+
+AND:
+
+import numpy as np
+
+X = np.array([
+    [1,  1],
+    [1, -1],
+    [-1, 1],
+    [-1,-1]
+])
+Y = np.array([1, -1, -1, -1])   # AND outputs in {-1, 1}
+
+w = np.zeros(2)
+b = 0
+
+for i in range(len(X)):
+    x = X[i]
+    y = Y[i]
+    w[0] = w[0] + x[0] * y
+    w[1] = w[1] + x[1] * y
+    b = b + y
+    print(f'Step{i+1}: w={w}, b={b}')
+
+print("\nFinal Weights:", w)
+print("Final Bias:", b)
+
+# Verify predictions
+print("\nVerification:")
+for i in range(len(X)):
+    net = w[0]*X[i][0] + w[1]*X[i][1] + b
+    output = 1 if net >= 0 else -1
+    print(f"Input: {X[i]}, Net: {net}, Predicted: {output}, Actual: {Y[i]}")
+
+NOR:
+
+import numpy as np
+
+X = np.array([
+    [1,  1],
+    [1, -1],
+    [-1, 1],
+    [-1,-1]
+])
+Y = np.array([-1, -1, -1, 1])   # NOR outputs in {-1, 1}
+
+w = np.zeros(2)
+b = 0
+
+for i in range(len(X)):
+    x = X[i]
+    y = Y[i]
+    w[0] = w[0] + x[0] * y
+    w[1] = w[1] + x[1] * y
+    b = b + y
+    print(f'Step{i+1}: w={w}, b={b}')
+
+print("\nFinal Weights:", w)
+print("Final Bias:", b)
+
+print("\nVerification:")
+for i in range(len(X)):
+    net = w[0]*X[i][0] + w[1]*X[i][1] + b
+    output = 1 if net >= 0 else -1
+    print(f"Input: {X[i]}, Net: {net}, Predicted: {output}, Actual: {Y[i]}")
+
+EXP8:
+
+EM E :
+
+import numpy as np
+import pandas as pd
+from scipy.stats import binom
+
+raw_string = 'HTTTHHTHTHHHHHHTHHHHHH T H H H H H T H H HTHTTTHHTT T H H H T H H H T H'
+raw_string = raw_string.replace(" ", "")
+binary_string = raw_string.replace('H', '1').replace('T', '0')
+binary_array = np.fromiter(iter=binary_string, dtype=int)
+
+coin_flipping_sessions = np.array_split(ary=binary_array, indices_or_sections=5)
+analytical_data_coin_flip = [np.sum(session) for session in coin_flipping_sessions]
+
+def e_step(data, p, n, mu):
+    assert len(mu) == len(p)
+    assert sum(mu) == 1
+    unnormalized_responsibilities = [mu * binom.pmf(x, n=n, p=np.array(p)) for x in data]
+    normalized_responsibilities = [rp / np.sum(rp) for rp in unnormalized_responsibilities]
+    column_names = ['coin_{}'.format(coin) for coin in ['A', 'B']]
+    df_responsibilities = pd.DataFrame(
+        np.vstack(normalized_responsibilities), columns=column_names
+    )
+    df_responsibilities.insert(0, 'data', data)
+    return df_responsibilities
+
+mu_fixed = [0.5, 0.5]
+p = [0.6, 0.5]
+n = 10
+
+responsibilities = e_step(data=analytical_data_coin_flip, mu=mu_fixed, p=p, n=n)
+print(np.round(responsibilities.filter(like='coin'), 2))
+
+EM M:
+
+def compute_effective_number_heads(responsibilities, n=10):
+    return responsibilities.filter(regex='^coin').mul(responsibilities['data'], axis=0)
+
+def compute_effective_number_tails(responsibilities, n=10):
+    return responsibilities.filter(regex='^coin').mul(n - responsibilities['data'], axis=0)
+
+eff_number_heads = compute_effective_number_heads(responsibilities=responsibilities)
+eff_number_tails = compute_effective_number_tails(responsibilities=responsibilities)
+eff_number_heads.loc['Total'] = eff_number_heads.sum()
+eff_number_tails.loc['Total'] = eff_number_tails.sum()
+print(np.round(eff_number_heads, 1))
+print(np.round(eff_number_tails, 1))
+
+def m_step(responsibilities, n=10):
+    resp_cols = responsibilities.filter(like='coin')
+    eff_number_heads = compute_effective_number_heads(responsibilities=responsibilities, n=n)
+    eff_number_tails = compute_effective_number_tails(responsibilities=responsibilities, n=n)
+    theta_new = np.sum(eff_number_heads) / (np.sum(eff_number_heads) + np.sum(eff_number_tails))
+    return theta_new
+
+print(np.round(m_step(responsibilities=responsibilities, n=10), 2))
+
+EM full loop:
+
+def em_algorithm(data, mu, probs_heads, num_iterations, n=10):
+    iteration = 0
+    while iteration < num_iterations:
+        responsibilities = e_step(data=data, mu=mu, p=probs_heads, n=n)
+        probs_heads = m_step(responsibilities=responsibilities, n=n)
+        iteration += 1
+    return probs_heads
+
+mu_fixed    = [0.5, 0.5]
+probs_heads = [0.6, 0.5]
+n = 10
+
+est_ten_iter = em_algorithm(
+    data=analytical_data_coin_flip, mu=mu_fixed,
+    probs_heads=probs_heads, num_iterations=10
+)
+print(np.round(est_ten_iter, 2))
+
+Kmeans load mall customer:
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.cluster import KMeans
+
+df = pd.read_csv('/content/Mall_Customers.csv')
+print(df.head())
+
+x = df.iloc[:, 3:]   # Annual Income (k$) and Spending Score (1-100)
+print(x.shape)
+
+plt.title('Unclustered Data')
+plt.xlabel('Annual Income')
+plt.ylabel('Spending Score')
+plt.scatter(x['Annual Income (k$)'], x['Spending Score (1-100)'])
+plt.show()
+
+Kmeans Eibow:
+
+sse = []
+for k in range(1, 16):
+    km = KMeans(n_clusters=k)
+    km.fit_predict(x)
+    sse.append(km.inertia_)
+
+plt.title('Elbow Method')
+plt.xlabel('Value of K')
+plt.ylabel('SSE')
+plt.grid()
+plt.xticks(range(1, 16))
+plt.plot(range(1, 16), sse, marker='.', color='red')
+plt.show()
+
+kmeans fit with k=5:
+
+km = KMeans(n_clusters=5, random_state=2)
+labels = km.fit_predict(x)
+print("Cluster labels:", km.labels_)
+
+plt.figure(figsize=(10, 6))
+plt.title('Clustered Data')
+plt.xlabel('Annual Income')
+plt.ylabel('Spending Score')
+plt.scatter(x['Annual Income (k$)'], x['Spending Score (1-100)'], c=labels)
+
+cent = km.cluster_centers_
+plt.scatter(cent[:, 0], cent[:, 1], s=50, color='red')
+
+plt.figure(figsize=(10, 6))
+plt.title('Clustered Data')
+plt.xlabel('Annual Income')
+plt.ylabel('Spending Score')
+plt.scatter(x['Annual Income (k$)'], x['Spending Score (1-100)'], c=labels)
+plt.scatter(cent[:, 0], cent[:, 1], s=50, color='red')
+plt.show()
